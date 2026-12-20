@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Equator helps you stay informed about identity risks with clear alerts and practical next steps.">
+  <meta name="theme-color" content="#071a2b">
+  <title>Equator — Stay ahead of identity threats</title>
+  <style>
+    :root{--navy:#071a2b;--navy2:#0d2940;--ink:#102235;--muted:#617386;--teal:#36d6bd;--pale:#eaf8f6;--line:#e4ebf0;--white:#fff;--gold:#f4c96b}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+    a{color:inherit;text-decoration:none} .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(7,26,43,.96);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid #ffffff18}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:22px;letter-spacing:-.7px}
+    .logo{width:35px;height:35px;border:2px solid var(--teal);border-radius:50%;display:grid;place-items:center;color:var(--teal);font-size:18px}
+    .navlinks{display:flex;align-items:center;gap:30px;color:#d4e0e9;font-size:14px}.navlinks a:hover{color:var(--teal)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;padding:13px 19px;font-weight:750;font-size:14px;cursor:pointer;transition:.2s}
+    .btn-primary{background:var(--teal);color:#052337}.btn-primary:hover{background:#70ead8;transform:translateY(-1px)}
+    .btn-outline{border:1px solid #ffffff55;color:#fff;background:transparent}.btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+    .hero{background:radial-gradient(ellipse at 75% 40%,#14516a 0%,transparent 38%),linear-gradient(135deg,var(--navy),#0b2b43 70%,#103d4d);color:#fff;padding:92px 0 88px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:58px;align-items:center}.eyebrow{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+    h1{font-size:clamp(42px,5.3vw,66px);line-height:1.04;letter-spacing:-2.8px;margin:18px 0 22px;max-width:660px}
+    .hero p{font-size:18px;color:#c7d6e1;max-width:570px;margin:0 0 30px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap}.trustline{margin-top:24px;color:#9fb3c3;font-size:12px}
+    .dashboard{background:#f8fbfc;color:var(--ink);border:1px solid #ffffff50;border-radius:18px;padding:23px;box-shadow:0 30px 80px #0005;transform:rotate(1deg)}
+    .dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.dash-title{font-weight:800}.live{font-size:11px;color:#078b76;background:#dcf7f1;padding:6px 9px;border-radius:20px;font-weight:800}
+    .score{background:linear-gradient(120deg,#0c3148,#15566a);color:white;border-radius:13px;padding:19px;display:flex;align-items:center;justify-content:space-between}
+    .score small{color:#b8d5dd}.score strong{font-size:32px;display:block;line-height:1.2}.score-ring{width:68px;height:68px;border-radius:50%;border:6px solid var(--teal);display:grid;place-items:center;font-size:13px;font-weight:800}
+    .alert{display:flex;gap:12px;padding:15px 2px;border-bottom:1px solid var(--line);align-items:flex-start}.alert:last-child{border:0}.alert-icon{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#e4f7f3;color:#087e6d;display:grid;place-items:center;font-weight:900}
+    .alert b{font-size:13px;display:block}.alert span{font-size:11px;color:var(--muted)}.demo-note{font-size:10px;color:#8493a0;margin-top:10px}
+    .proof{padding:25px 0;border-bottom:1px solid var(--line)}.proof-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#6b7c8b;font-size:13px}.proof strong{color:#19364a;font-size:14px}
+    section{padding:86px 0}.section-head{text-align:center;max-width:690px;margin:0 auto 45px}.section-head h2{font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-1.5px;margin:12px 0}.section-head p{color:var(--muted);margin:0}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{border:1px solid var(--line);border-radius:15px;padding:25px;background:#fff}.feature-icon{width:44px;height:44px;border-radius:12px;background:var(--pale);display:grid;place-items:center;color:#087e6d;font-size:21px;margin-bottom:18px}.feature h3{margin:0 0 8px;font-size:17px}.feature p{color:var(--muted);font-size:14px;margin:0}
+    .how{background:#f5f9fb}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.step-num{font-size:12px;font-weight:900;color:#087e6d;letter-spacing:1px}.step h3{font-size:19px;margin:8px 0}.step p{color:var(--muted);font-size:14px;margin:0}
+    .pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:820px;margin:auto}.price-card{border:1px solid var(--line);border-radius:17px;padding:28px}.price-card.featured{border:2px solid #0e8878;box-shadow:0 12px 40px #0e887812}.plan-tag{font-size:11px;font-weight:900;color:#087e6d;letter-spacing:1px;text-transform:uppercase}.price{font-size:39px;font-weight:850;letter-spacing:-1.5px;margin:12px 0 2px}.price small{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}.price-card>p{font-size:13px;color:var(--muted);margin:0 0 20px}.checks{list-style:none;padding:0;margin:0 0 24px}.checks li{padding:8px 0;font-size:13px;color:#405365}.checks li:before{content:"✓";color:#078b76;font-weight:900;margin-right:10px}
+    .price-card .btn{width:100%}.fine{font-size:11px;color:#778796;text-align:center;margin-top:18px}
+    .cta{background:linear-gradient(120deg,#08243a,#10495a);color:#fff;text-align:center;padding:70px 20px;border-radius:20px}.cta h2{font-size:clamp(30px,4vw,43px);letter-spacing:-1.4px;margin:10px auto}.cta p{color:#c2d5df;max-width:580px;margin:0 auto 24px}
+    footer{background:#061725;color:#c5d2dc;padding:50px 0 26px}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px}.footer-brand p{font-size:13px;color:#91a5b5;max-width:340px}.footer-col b{display:block;color:#fff;margin-bottom:12px;font-size:13px}.footer-col a{display:block;color:#9db0bf;font-size:13px;margin:8px 0}.footer-col a:hover{color:var(--teal)}.copyright{border-top:1px solid #ffffff20;margin-top:35px;padding-top:20px;color:#8195a5;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .modal-backdrop{display:none;position:fixed;inset:0;background:#03111dcc;z-index:30;align-items:center;justify-content:center;padding:20px}.modal-backdrop.show{display:flex}.modal{background:#fff;border-radius:16px;padding:28px;max-width:450px;width:100%;position:relative}.modal h3{margin:0 0 8px;font-size:24px}.modal p{color:var(--muted);font-size:13px}.close{position:absolute;right:16px;top:13px;border:0;background:none;font-size:24px;cursor:pointer}.modal label{display:block;font-size:12px;font-weight:700;margin:13px 0 5px}.modal input{width:100%;padding:12px;border:1px solid #d9e2e8;border-radius:8px;font:inherit}.modal .btn{width:100%;margin-top:17px}.form-msg{font-size:12px;color:#087e6d;margin-top:10px;min-height:18px}
+    @media(max-width:800px){.navlinks{display:none}.hero{padding:65px 0}.hero-grid{grid-template-columns:1fr;gap:42px}.dashboard{max-width:520px;transform:none}.features{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr;gap:24px}.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
+    @media(max-width:540px){.wrap{width:min(100% - 32px,1160px)}nav{height:66px}.hero{padding:58px 0}.hero p{font-size:16px}section{padding:65px 0}.features,.pricing-grid{grid-template-columns:1fr}.proof-row{justify-content:center;text-align:center}.dashboard{padding:16px}.footer-grid{grid-template-columns:1fr}.footer-brand{grid-column:auto}.cta{padding:52px 18px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap"><nav>
+    <a class="brand" href="#"><span class="logo">E</span> equator</a>
+    <div class="navlinks"><a href="#protection">Protection</a><a href="#how">How it works</a><a href="#plans">Plans</a><a href="#about">About</a></div>
+    <button class="btn btn-primary" data-open>Get protected</button>
+  </nav></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Identity protection, made clearer</div>
+        <h1>Your identity.<br>On your side.</h1>
+        <p>Stay informed about potential identity risks with Equator. Get clear alerts, understand what they mean, and know what steps to take next.</p>
+        <div class="hero-actions"><button class="btn btn-primary" data-open>Explore protection</button><a class="btn btn-outline" href="#how">See how it works</a></div>
+        <div class="trustline">Simple visibility. Practical guidance. More confidence online.</div>
+      </div>
+      <div class="dashboard" aria-label="Illustrative Equator dashboard preview">
+        <div class="dash-top"><div class="dash-title">Your Equator overview</div><span class="live">● DEMO PREVIEW</span></div>
+        <div class="score"><div><small>Protection overview</small><strong>You're in control</strong><small>Review alerts and recommended actions</small></div><div class="score-ring">EQ</div></div>
+        <div class="alert"><div class="alert-icon">✓</div><div><b>Account activity review</b><span>Example: review an unfamiliar account notification</span></div></div>
+        <div class="alert"><div class="alert-icon">⌕</div><div><b>Personal information check</b><span>Example: learn where your information may appear</span></div></div>
+        <div class="alert"><div class="alert-icon">↗</div><div><b>Recommended next step</b><span>Example: secure an account with a unique password</span></div></div>
+        <div class="demo-note">Illustrative interface only. No live monitoring or account connection is active in this preview.</div>
+      </div>
+    </div>
+  </section>
+  <div class="proof"><div class="wrap proof-row"><strong>Built around what matters:</strong><span>Identity awareness</span><span>Clear notifications</span><span>Actionable guidance</span><span>Privacy-minded design</span></div></div>
+  <section id="protection">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">A clearer picture</div><h2>Know what to look for.<br>Know what to do next.</h2><p>Equator brings identity-risk information and practical guidance into one straightforward experience.</p></div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">⌕</div><h3>Identity risk awareness</h3><p>Understand common warning signs involving your personal information and online identity.</p></article>
+        <article class="feature"><div class="feature-icon">◉</div><h3>Alerts that make sense</h3><p>See important notifications in plain language, with context to help you assess them.</p></article>
+        <article class="feature"><div class="feature-icon">↗</div><h3>Guided next steps</h3><p>Get practical checklists for securing accounts and responding to suspicious activity.</p></article>
+        <article class="feature"><div class="feature-icon">▣</div><h3>One central dashboard</h3><p>Keep your account overview, notifications, and security tasks together.</p></article>
+        <article class="feature"><div class="feature-icon">⌑</div><h3>Privacy-conscious approach</h3><p>Clear explanations of what information is collected, why it is needed, and how it is handled.</p></article>
+        <article class="feature"><div class="feature-icon">♡</div><h3>Support when you need it</h3><p>Find straightforward help resources and know how to reach the Equator team.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Simple by design</div><h2>Three steps to a more informed you.</h2><p>Designed to make identity protection easier to understand and easier to act on.</p></div>
+      <div class="steps">
+        <div class="step"><div class="step-num">01 / CREATE YOUR ACCOUNT</div><h3>Set up your Equator profile</h3><p>Choose a plan and provide only the information required for the services you activate.</p></div>
+        <div class="step"><div class="step-num">02 / REVIEW YOUR SIGNALS</div><h3>Understand what needs attention</h3><p>Review available alerts and learn what each notification may mean.</p></div>
+        <div class="step"><div class="step-num">03 / TAKE ACTION</div><h3>Follow clear recommendations</h3><p>Use guided steps to strengthen account security and respond to concerns.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="plans">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Straightforward plans</div><h2>Choose your level of protection.</h2><p>Plan details below are launch placeholders. Confirm service coverage and final prices before accepting payments.</p></div>
+      <div class="pricing-grid">
+        <article class="price-card"><div class="plan-tag">Equator Standard</div><div class="price">$20<small> / month · proposed</small></div><p>A simple starting point for identity awareness.</p><ul class="checks"><li>Equator account dashboard</li><li>Available identity-risk notifications</li><li>Security guidance and checklists</li><li>Email support</li></ul><button class="btn btn-outline" style="color:#0c3449;border-color:#b8c8d2" data-open>Join the waitlist</button></article>
+        <article class="price-card featured"><div class="plan-tag">Equator Premium</div><div class="price">$37<small> / month · proposed</small></div><p>More room for ongoing visibility and support.</p><ul class="checks"><li>Everything in Standard</li><li>Expanded alert experience, when enabled</li><li>Priority support (subject to launch)</li><li>Additional security resources</li></ul><button class="btn btn-primary" data-open>Join the waitlist</button></article>
+      </div>
+      <p class="fine">Prices are illustrative and not currently purchasable. No monitoring, insurance, recovery guarantee, or third-party data access is included unless expressly activated in final service terms.</p>
+    </div>
+  </section>
+  <section id="about">
+    <div class="wrap"><div class="cta"><div class="eyebrow">Take the next step</div><h2>Make your digital life harder to surprise.</h2><p>Be among the first to hear when Equator is ready. Join the early-access list and get launch updates.</p><button class="btn btn-primary" data-open>Request early access</button></div></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand"><a class="brand" href="#"><span class="logo">E</span> equator</a><p>Identity protection should feel understandable. Equator is being built to help people spot potential risks and take informed next steps.</p></div>
+      <div class="footer-col"><b>Explore</b><a href="#protection">Protection</a><a href="#how">How it works</a><a href="#plans">Plans</a></div>
+      <div class="footer-col"><b>Company</b><a href="mailto:hello@equator.example">Contact</a><a href="#privacy">Privacy notice</a><a href="#terms">Terms of service</a></div>
+    </div>
+    <div class="copyright"><span>© <span id="year"></span> Equator. All rights reserved.</span><span>Equator is not affiliated with LifeLock or Norton.</span></div>
+    <p style="font-size:10px;color:#718797;margin:15px 0 0">Pre-launch website concept. Product capabilities, service availability, pricing, legal terms, and security controls must be finalized before public launch. This site does not currently provide identity monitoring or identity-theft restoration services.</p>
+  </div>
+</footer>
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="close" aria-label="Close" id="close">×</button>
+    <h3 id="modal-title">Get early access to Equator</h3>
+    <p>Leave your details and we’ll be in touch with launch information. This demo form does not send or store your information.</p>
+    <form id="waitlist">
+      <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required placeholder="Full name">
+      <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+      <button class="btn btn-primary" type="submit">Request early access</button>
+      <div class="form-msg" id="form-msg" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const modal = document.getElementById('modal');
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => modal.classList.add('show')));
+  document.getElementById('close').addEventListener('click', () => modal.classList.remove('show'));
+  modal.addEventListener('click', e => { if(e.target === modal) modal.classList.remove('show'); });
+  document.getElementById('waitlist').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('form-msg').textContent = 'Thanks — this preview form is not connected yet. Connect a secure backend before collecting sign-ups.';
+  });
+</script>
+</body>
+</html>
